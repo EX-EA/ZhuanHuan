@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>转换</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>转换</h1>
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text">检测中...</span>
+      </div>
+    </header>
+
+    <!-- 调用记录 -->
+    <section class="section">
+      <h2>记录 <span class="record-count">(最近 10 条)</span></h2>
+      <div class="records-card">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>地址</th>
+              <th>模型</th>
+              <th>Token</th>
+              <th>耗时</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="records-body">
+            <tr class="empty-row">
+              <td colspan="6">暂无记录</td>
+            </tr>
+          </tbody>
+        </table>
+        <button id="clear-records-btn" class="btn-secondary btn-small">清空</button>
+      </div>
+    </section>
+
+    <!-- 在线测试 -->
+    <section class="section">
+      <h2>测试</h2>
+      <div class="test-card">
+        <div class="form-group">
+          <label>密钥</label>
+          <input type="password" id="test-api-key" placeholder="输入密钥">
+        </div>
+        <div class="form-group">
+          <label>名称</label>
+          <input type="text" id="test-model" placeholder="输入名称">
+        </div>
+        <div class="form-group">
+          <label>内容</label>
+          <textarea id="test-message" rows="3">你好</textarea>
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="test-stream" checked>
+            流式
+          </label>
+        </div>
+        <div class="button-group">
+          <button id="test-btn" class="btn-primary">发送</button>
+          <button id="clear-btn" class="btn-secondary">清空</button>
+        </div>
+        <div id="test-result" class="result-box">
+          <div class="result-placeholder">点击发送查看结果</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>数据存储于本地</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
